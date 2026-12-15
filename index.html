@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA SYNTH-88 · Piano & Sintetizador Workstation</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="workstation-shell" id="workstationShell">
+    <!-- ==================== BARRA SUPERIOR DE CHASIS ==================== -->
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-led" id="audioStatusLed" title="Estado del motor de audio"></div>
+        <div>
+          <h1 class="brand-title">AURA <span>SYNTH-88</span></h1>
+          <p class="brand-sub">PIANO POLIFÓNICO &amp; SINTETIZADOR EN TIEMPO REAL</p>
+        </div>
+      </div>
+
+      <!-- Banco rápido de presets -->
+      <div class="preset-strip">
+        <div class="preset-pills" id="presetPills" role="tablist" aria-label="Sonidos predefinidos"></div>
+        <div class="preset-actions">
+          <select id="presetSelect" class="hw-select" title="Lista completa de presets"></select>
+          <button id="btnRandomPreset" class="hw-btn hw-btn-accent" title="Generar sonido aleatorio">
+            🎲 Azar
+          </button>
+          <button id="btnSavePreset" class="hw-btn" title="Guardar sonido modificado actual">
+            💾 Guardar
+          </button>
+        </div>
+      </div>
+
+      <!-- Transporte: Ritmos, Looper y Grabación WAV -->
+      <div class="transport-strip">
+        <div class="rhythm-group">
+          <button id="btnRhythmToggle" class="hw-btn" title="Iniciar/Detener acompañamiento rítmico">
+            ▶ Ritmo
+          </button>
+          <select id="rhythmSelect" class="hw-select" title="Estilo de ritmo / metrónomo">
+            <option value="poprock">Pop / Rock</option>
+            <option value="synthwave">Synthwave 80s</option>
+            <option value="lofi">Lo-Fi Chill</option>
+            <option value="house">House 4x4</option>
+            <option value="waltz">Vals 3/4</option>
+            <option value="metronome">Metrónomo</option>
+          </select>
+          <label class="bpm-box" title="Tempo en pulsos por minuto">
+            <span>BPM</span>
+            <input type="number" id="bpmInput" min="50" max="200" value="115" />
+          </label>
+          <div class="beat-leds" id="beatLeds" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="looper-group">
+          <button id="btnLoopRec" class="hw-btn hw-btn-rec" title="Grabar / Reproducir bucle de notas">
+            ● Loop
+          </button>
+          <button id="btnLoopClear" class="hw-btn" title="Borrar bucle grabado" disabled>
+            ✕
+          </button>
+          <button id="btnWavRecord" class="hw-btn hw-btn-wav" title="Grabar salida de audio a archivo .WAV">
+            ⏺ WAV
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== PANEL DE SÍNTESIS Y SONIDO ==================== -->
+    <main class="synth-deck">
+      <!-- MÓDULO 1: OSCILADORES Y TIMBRE -->
+      <section class="synth-module">
+        <div class="module-header">
+          <span class="module-title">01 · OSCILADORES Y TIMBRE</span>
+          <span class="module-tag">DUAL + FM</span>
+        </div>
+
+        <div class="wave-selectors">
+          <label class="field-group">
+            <span>Onda Principal (Osc 1)</span>
+            <select id="osc1Wave" class="hw-select">
+              <option value="piano">Armónicos Piano</option>
+              <option value="epiano">Rhodes Eléctrico</option>
+              <option value="organ">Órgano Drawbars</option>
+              <option value="strings">Cuerdas Orquesta</option>
+              <option value="harpsichord">Clavicordio</option>
+              <option value="sawtooth">Diente de Sierra</option>
+              <option value="square">Cuadrada (Retro)</option>
+              <option value="triangle">Triangular</option>
+              <option value="sine">Senoidal Pura</option>
+            </select>
+          </label>
+
+          <label class="field-group">
+            <span>Onda Secundaria (Osc 2)</span>
+            <div class="inline-selects">
+              <select id="osc2Wave" class="hw-select">
+                <option value="triangle">Triangular</option>
+                <option value="sine">Senoidal</option>
+                <option value="sawtooth">Sierra</option>
+                <option value="square">Cuadrada</option>
+              </select>
+              <select id="osc2Semi" class="hw-select hw-select-mini" title="Desplazamiento tonal de Osc 2">
+                <option value="-12">-1 Oct</option>
+                <option value="0" selected>0 Semi</option>
+                <option value="7">+7 (5ta)</option>
+                <option value="12">+1 Oct</option>
+              </select>
+            </div>
+          </label>
+        </div>
+
+        <div class="knob-grid knob-grid-5">
+          <div class="knob-control" data-param="osc2Mix" data-min="0" data-max="1" data-step="0.01" data-unit="%">
+            <div class="knob-dial"></div>
+            <span class="knob-val">26%</span>
+            <span class="knob-label">Mezcla 2</span>
+          </div>
+          <div class="knob-control" data-param="osc2Detune" data-min="0" data-max="35" data-step="0.5" data-unit="ct">
+            <div class="knob-dial"></div>
+            <span class="knob-val">4.5</span>
+            <span class="knob-label">Detune</span>
+          </div>
+          <div class="knob-control" data-param="subLevel" data-min="0" data-max="1" data-step="0.01" data-unit="%">
+            <div class="knob-dial"></div>
+            <span class="knob-val">18%</span>
+            <span class="knob-label">Sub Bajo</span>
+          </div>
+          <div class="knob-control" data-param="hammerNoise" data-min="0" data-max="1" data-step="0.01" data-unit="%">
+            <div class="knob-dial"></div>
+            <span class="knob-val">28%</span>
+            <span class="knob-label">Martillo</span>
+          </div>
+          <div class="knob-control" data-param="fmAmount" data-min="0" data-max="240" data-step="1" data-unit="">
+            <div class="knob-dial"></div>
+            <span class="knob-val">18</span>
+            <span class="knob-label">Brillo FM</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÓDULO CENTRAL: PANTALLA OLED Y VISUALIZADOR -->
+      <section class="oled-panel">
+        <div class="oled-screen">
+          <div class="oled-top-row">
+            <span class="oled-preset-name" id="oledPresetName">01 · Piano de Cola</span>
+            <span class="oled-voices" id="oledVoices">VOCES: 0/24</span>
+          </div>
+
+          <canvas id="visualizerCanvas" width="380" height="108" title="Haz clic para alternar Osciloscopio / Espectro FFT"></canvas>
+
+          <div class="oled-bottom-row">
+            <div class="oled-note-box">
+              <span class="oled-label">NOTA / ACORDE</span>
+              <strong id="oledNoteDisplay">LISTO PARA TOCAR</strong>
+            </div>
+            <div class="oled-mode-tags">
+              <button id="btnVisMode" class="oled-chip" title="Alternar vista de onda o frecuencias">ONDA</button>
+              <span id="oledMidiBadge" class="oled-chip oled-chip-dim">TECLADO PC</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini visualizador dinámico de curva ADSR -->
+        <div class="adsr-preview-box">
+          <div class="adsr-preview-head">
+            <span>ENVOLVENTE ADSR</span>
+            <span id="adsrSummaryText">A: 6ms · D: 1.45s · S: 18% · R: 0.42s</span>
+          </div>
+          <canvas id="adsrCanvas" width="380" height="48"></canvas>
+        </div>
+      </section>
+
+      <!-- MÓDULO 2: FILTRO, ADSR Y MODULACIÓN LFO -->
+      <section class="synth-module">
+        <div class="module-header">
+          <span class="module-title">02 · FILTRO, ADSR &amp; LFO</span>
+          <div class="mini-pill-group" id="filterTypeGroup">
+            <button type="button" data-filter="lowpass" class="mini-pill active" title="Filtro Paso Bajo">LP</button>
+            <button type="button" data-filter="bandpass" class="mini-pill" title="Filtro Paso Banda">BP</button>
+            <button type="button" data-filter="highpass" class="mini-pill" title="Filtro Paso Alto">HP</button>
+          </div>
+        </div>
+
+        <div class="knob-grid knob-grid-6">
+          <div class="knob-control" data-param="cutoff" data-min="45" data-max="16000" data-scale="log" data-unit="Hz">
+            <div class="knob-dial"></div>
+            <span class="knob-val">4.8k</span>
+            <span class="knob-label">Cutoff</span>
+          </div>
+          <div class="knob-control" data-param="resonance" data-min="0.2" data-max="18" data-step="0.1" data-unit="Q">
+            <div class="knob-dial"></div>
+            <span class="knob-val">0.9</span>
+            <span class="knob-label">Resonancia</span>
+          </div>
+          <div class="knob-control" data-param="filterEnv" data-min="-3000" data-max="7000" data-step="50" data-unit="Hz">
+            <div class="knob-dial"></div>
+            <span class="knob-val">+3.2k</span>
+            <span class="knob-label">Env Filtro</span>
+          </div>
+          <div class="knob-control" data-param="lfoRate" data-min="0.2" data-max="16" data-step="0.1" data-unit="Hz">
+            <div class="knob-dial"></div>
+            <span class="knob-val">4.2Hz</span>
+            <span class="knob-label">Vel. LFO</span>
+          </div>
+          <div class="knob-control" data-param="lfoDepth" data-min="0" data-max="1" data-step="0.01" data-unit="%">
+            <div class="knob-dial"></div>
+            <span class="knob-val">0%</span>
+            <span class="knob-label">Prof. LFO</span>
+          </div>
+          <label class="lfo-target-box">
+            <span>Destino</span>
+            <select id="lfoTarget" class="hw-select hw-select-mini">
+              <option value="pitch">Vibrato</option>
+              <option value="filter">Wah</option>
+              <option value="amp">Trémolo</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Sliders horizontales compactos para ADSR -->
+        <div class="adsr-sliders">
+          <label class="adsr-slider-item">
+            <span>A <em>Ataque</em></span>
+            <input type="range" id="adsrAttack" min="0.003" max="2.0" step="0.002" value="0.006" />
+          </label>
+          <label class="adsr-slider-item">
+            <span>D <em>Caída</em></span>
+            <input type="range" id="adsrDecay" min="0.04" max="3.0" step="0.01" value="1.45" />
+          </label>
+          <label class="adsr-slider-item">
+            <span>S <em>Sostén</em></span>
+            <input type="range" id="adsrSustain" min="0" max="1" step="0.01" value="0.18" />
+          </label>
+          <label class="adsr-slider-item">
+            <span>R <em>Cola</em></span>
+            <input type="range" id="adsrRelease" min="0.02" max="3.5" step="0.01" value="0.42" />
+          </label>
+        </div>
+      </section>
+
+      <!-- MÓDULO 3: RACK DE EFECTOS Y MASTER -->
+      <section class="synth-module">
+        <div class="module-header">
+          <span class="module-title">03 · EFECTOS ESTUDIO &amp; MASTER</span>
+          <button id="btnResetFx" class="mini-pill" title="Dejar sonido seco sin efectos">DRY</button>
+        </div>
+
+        <div class="knob-grid knob-grid-4">
+          <div class="knob-control" data-param="drive" data-min="0" data-max="1" data-step="0.01" data-unit="%">
+            <div class="knob-dial"></div>
+            <span class="knob-val">5%</span>
+            <span class="knob-label">Overdrive</span>
+          </div>
+          <div class="knob-control" data-param="chorus" data-min="0" data-max="1" data-step="0.01" data-unit="%">
+            <div class="knob-dial"></div>
+            <span class="knob-val">12%</span>
+            <span class="knob-label">Chorus</span>
+          </div>
+          <div class="knob-control" data-param="delayMix" data-min="0" data-max="0.85" data-step="0.01" data-unit="%">
+            <div class="knob-dial"></div>
+            <span class="knob-val">6%</span>
+            <span class="knob-label">Delay Mix</span>
+          </div>
+          <div class="knob-control" data-param="reverbMix" data-min="0" data-max="1" data-step="0.01" data-unit="%">
+            <div class="knob-dial"></div>
+            <span class="knob-val">28%</span>
+            <span class="knob-label">Reverb Hall</span>
+          </div>
+          <div class="knob-control" data-param="delayTime" data-min="0.06" data-max="0.95" data-step="0.01" data-unit="s">
+            <div class="knob-dial"></div>
+            <span class="knob-val">0.28s</span>
+            <span class="knob-label">T. Delay</span>
+          </div>
+          <div class="knob-control" data-param="delayFeedback" data-min="0" data-max="0.82" data-step="0.01" data-unit="%">
+            <div class="knob-dial"></div>
+            <span class="knob-val">20%</span>
+            <span class="knob-label">Feedback</span>
+          </div>
+          <div class="knob-control" data-param="drumVol" data-min="0" data-max="1.1" data-step="0.01" data-unit="%" data-custom="drumVol">
+            <div class="knob-dial"></div>
+            <span class="knob-val">72%</span>
+            <span class="knob-label">Vol. Ritmo</span>
+          </div>
+          <div class="knob-control knob-master" data-param="volume" data-min="0" data-max="1.15" data-step="0.01" data-unit="%">
+            <div class="knob-dial"></div>
+            <span class="knob-val">82%</span>
+            <span class="knob-label">Master</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== BARRA DE INTERPRETACIÓN (PERFORMANCE) ==================== -->
+    <section class="performance-bar">
+      <div class="perf-group">
+        <span class="perf-label">OCTAVA (<kbd>←</kbd> <kbd>→</kbd>)</span>
+        <button id="btnOctDown" class="hw-btn hw-btn-sm">−</button>
+        <strong id="octaveDisplay" class="perf-readout">C3 – C6</strong>
+        <button id="btnOctUp" class="hw-btn hw-btn-sm">+</button>
+      </div>
+
+      <div class="perf-group">
+        <button id="btnSustain" class="hw-btn hw-btn-sm" title="Mantén ESPACIO para pedal o haz clic / TAB para fijar">
+          Pedal Sustain <kbd>Espacio</kbd>
+        </button>
+      </div>
+
+      <div class="perf-group">
+        <span class="perf-label">ACORDE 1-TECLA</span>
+        <select id="chordModeSelect" class="hw-select hw-select-sm">
+          <option value="off">Desactivado</option>
+          <option value="major">Mayor (Maj)</option>
+          <option value="minor">Menor (Min)</option>
+          <option value="maj7">Mayor 7ª</option>
+          <option value="min7">Menor 7ª</option>
+          <option value="power">Quinta (Power)</option>
+        </select>
+      </div>
+
+      <div class="perf-group">
+        <span class="perf-label">ARPEGIADOR</span>
+        <select id="arpModeSelect" class="hw-select hw-select-sm">
+          <option value="off">Off</option>
+          <option value="up">Arriba ↑</option>
+          <option value="down">Abajo ↓</option>
+          <option value="updown">Arriba/Abajo ↕</option>
+          <option value="random">Aleatorio ✦</option>
+        </select>
+        <button id="btnArpOct" class="hw-btn hw-btn-sm" title="Rango de octavas del arpegiador">1 Oct</button>
+      </div>
+
+      <div class="perf-group">
+        <span class="perf-label">MAPA TECLADO</span>
+        <select id="keymapSelect" class="hw-select hw-select-sm" title="Elige cómo se distribuyen las notas en tu teclado físico">
+          <option value="standard">Estándar (Fila A-L + Bajo Z-M)</option>
+          <option value="dualrow">Doble Fila Pro (Z-M + Q-P)</option>
+        </select>
+      </div>
+
+      <div class="perf-group perf-right">
+        <label class="vel-control" title="Sensibilidad / Fuerza de pulsación del teclado">
+          <span>Fuerza</span>
+          <input type="range" id="velocitySlider" min="0.25" max="1" step="0.05" value="0.85" />
+        </label>
+        <button id="btnToggleLabels" class="hw-btn hw-btn-sm active" title="Mostrar/Ocultar guía de teclas y notas">
+          Guía Teclas
+        </button>
+        <button id="btnPanic" class="hw-btn hw-btn-sm hw-btn-danger" title="Detener todas las notas inmediatamente (Esc)">
+          Silenciar <kbd>Esc</kbd>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== CAMA DEL TECLADO (RUEDAS + 37 TECLAS) ==================== -->
+    <section class="keyboard-bed">
+      <!-- Ruedas de Pitch Bend y Modulación -->
+      <div class="wheels-cheek">
+        <div class="wheel-unit">
+          <div class="wheel-track" id="pitchWheelTrack" title="Arrastra para Pitch Bend (vuelve al centro al soltar)">
+            <div class="wheel-thumb" id="pitchWheelThumb" style="top: 50%"></div>
+          </div>
+          <span>PITCH</span>
+        </div>
+        <div class="wheel-unit">
+          <div class="wheel-track" id="modWheelTrack" title="Arrastra para añadir Modulación / Vibrato">
+            <div class="wheel-thumb" id="modWheelThumb" style="top: 92%"></div>
+          </div>
+          <span>MOD</span>
+        </div>
+      </div>
+
+      <!-- Contenedor dinámico de las 37 teclas del piano (3 octavas completas) -->
+      <div class="piano-viewport">
+        <div class="red-felt-strip"></div>
+        <div class="piano-keys" id="pianoKeys" role="application" aria-label="Teclado de piano interactivo"></div>
+      </div>
+    </section>
+
+    <!-- Pie de atajos rápidos -->
+    <footer class="shortcut-footer">
+      <span><strong>Fila Central:</strong> <kbd>A</kbd>–<kbd>'</kbd> Blancas · <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Y</kbd> <kbd>U</kbd> <kbd>O</kbd> <kbd>P</kbd> Negras</span>
+      <span><strong>Bajo Grave:</strong> <kbd>Z</kbd> <kbd>X</kbd> <kbd>C</kbd> <kbd>V</kbd> <kbd>B</kbd> <kbd>N</kbd> <kbd>M</kbd></span>
+      <span><strong>Sonidos Rápidos:</strong> <kbd>1</kbd>–<kbd>0</kbd></span>
+      <span><strong>Octavas:</strong> <kbd>←</kbd> <kbd>→</kbd></span>
+      <span><strong>Sustain:</strong> <kbd>Espacio</kbd> (fijar con <kbd>Tab</kbd>)</span>
+      <span id="statusToast" class="status-toast"></span>
+    </footer>
+  </div>
+
+  <!-- Modal ligero para guardar preset personalizado -->
+  <div class="modal-backdrop hidden" id="saveModal">
+    <div class="modal-card">
+      <h3>Guardar Sonido Personalizado</h3>
+      <p>Guarda tu combinación actual de osciladores, filtro, envolvente y efectos:</p>
+      <input type="text" id="customPresetName" placeholder="Ej. Mi Synth Espacial" maxlength="28" />
+      <div class="modal-actions">
+        <button id="btnCancelSave" class="hw-btn">Cancelar</button>
+        <button id="btnConfirmSave" class="hw-btn hw-btn-accent">Guardar Sonido</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/presets.js"></script>
+  <script src="js/audio-engine.js"></script>
+  <script src="js/sequencer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
