@@ -1,0 +1,22 @@
+{
+  "name": "piano-synth",
+  "version": "1.0.0",
+  "description": "Piano polifónico interactivo y estación de síntesis de sonido en tiempo real construido con **Web Audio API**, diseñado para tocar con el **teclado de la computadora**, ratón, pantalla táctil o controladores **MIDI USB**, sin dependencias externas.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Espectrared/piano-synth.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Espectrared/piano-synth/issues"
+  },
+  "homepage": "https://github.com/Espectrared/piano-synth#readme",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}
