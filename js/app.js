@@ -1099,8 +1099,8 @@
 
     // Área rellena degradada
     const grad = ctx.createLinearGradient(0, yPeak, 0, yBottom);
-    grad.addColorStop(0, 'rgba(34, 211, 238, 0.34)');
-    grad.addColorStop(1, 'rgba(34, 211, 238, 0.02)');
+    grad.addColorStop(0, 'rgba(229, 144, 40, 0.34)');
+    grad.addColorStop(1, 'rgba(229, 144, 40, 0.02)');
 
     ctx.beginPath();
     ctx.moveTo(padX, yBottom);
@@ -1119,7 +1119,7 @@
     ctx.quadraticCurveTo(xA + (xD - xA) * 0.35, ySustain, xD, ySustain);
     ctx.lineTo(xS, ySustain);
     ctx.quadraticCurveTo(xS + (xR - xS) * 0.35, yBottom, xR, yBottom);
-    ctx.strokeStyle = '#22d3ee';
+    ctx.strokeStyle = '#e59028';
     ctx.lineWidth = 2;
     ctx.stroke();
 
@@ -1155,7 +1155,7 @@
         ctx.beginPath();
         ctx.moveTo(0, h / 2);
         ctx.lineTo(w, h / 2);
-        ctx.strokeStyle = 'rgba(34, 211, 238, 0.35)';
+        ctx.strokeStyle = 'rgba(229, 144, 40, 0.35)';
         ctx.lineWidth = 1.5;
         ctx.stroke();
         requestAnimationFrame(renderFrame);
@@ -1183,10 +1183,10 @@
           if (i === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = '#22d3ee';
+        ctx.strokeStyle = '#e59028';
         ctx.lineWidth = 2;
-        ctx.shadowColor = 'rgba(34, 211, 238, 0.65)';
-        ctx.shadowBlur = 7;
+        ctx.shadowColor = 'rgba(229, 144, 40, 0.55)';
+        ctx.shadowBlur = 6;
         ctx.stroke();
         ctx.shadowBlur = 0;
       } else {
@@ -1203,8 +1203,8 @@
 
           const grad = ctx.createLinearGradient(0, y, 0, h);
           grad.addColorStop(0, '#fbbf24');
-          grad.addColorStop(0.45, '#22d3ee');
-          grad.addColorStop(1, '#0891b2');
+          grad.addColorStop(0.45, '#e59028');
+          grad.addColorStop(1, '#92400e');
 
           ctx.fillStyle = grad;
           ctx.fillRect(x, y, barW, barH);
